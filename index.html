@@ -1,0 +1,1469 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Agent Demo - Home</title>
+    <style>
+        /*
+        DevOps/UI Team Notes:
+        - This CSS applies to the main index.html page and sets up foundational styles shared across all pages for consistency.
+        - Global typography, layout, and basic component styles are defined here.
+        - Responsive design using media queries ensures adaptability across various devices.
+        - Color palette is neutral for the index page, specific themes applied in hotel.html and pizza.html.
+
+        Functionality Requirements:
+        - Provides a clean, responsive layout.
+        - Sets up basic styling for header, navigation, and main content areas.
+        - Ensures consistent look and feel across the application's entry point.
+        */
+        :root {
+            --primary-bg: #F9F9F9;
+            --secondary-bg: #FFFFFF;
+            --border-color: #E0E0E0;
+            --text-color: #333333;
+            --accent-color: #4CAF50; /* A neutral accent for general use */
+            --header-bg: #2C3E50; /* Dark blue-grey */
+            --header-text: #FFFFFF;
+            --nav-bg: #34495E; /* Slightly lighter blue-grey for nav */
+            --nav-link-hover: #1ABC9C; /* Teal for nav hover */
+            --card-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--primary-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 15px 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        header .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        header h1 {
+            font-size: 1.8em;
+            margin: 0;
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            padding: 10px 0;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--header-text);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--nav-link-hover);
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2em;
+            color: var(--header-bg);
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            width: auto;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            font-size: 1.8em;
+            color: var(--header-bg);
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .card .button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .card .button:hover {
+            background-color: #3E8E41; /* Darker accent */
+        }
+
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            header h1 {
+                text-align: left;
+                margin-top: 10px;
+            }
+            nav .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .section-title {
+                font-size: 1.8em;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .logo {
+                font-size: 1.5em;
+            }
+            header h1 {
+                font-size: 1.5em;
+            }
+            .card h2 {
+                font-size: 1.5em;
+            }
+            .card p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+        DevOps/UI Team Notes:
+        - This is the main entry point (index.html) of the prototype.
+        - It provides a navigation hub to access the Hotel and Pizza Voice Agent dashboards.
+        - UI Team: Ensure consistent branding and navigation across all linked pages.
+        - DevOps: This page does not require complex backend integration, primarily serves as a static navigation page.
+
+        Functionality Requirements:
+        - Serves as the landing page for the voice agent demo.
+        - Contains a persistent navigation bar linking to the Hotel and Pizza dashboard pages.
+        - Provides a brief introduction to the demo purpose.
+        - Fully responsive layout for various devices.
+        - Uses semantic HTML for accessibility.
+    -->
+    <header>
+        <div class="container">
+            <div class="logo">Voice Agent Demos</div>
+            <h1>Welcome to Voice Agent Demo</h1>
+        </div>
+    </header>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="active">Home</a>
+            <a href="hotel.html">Hotel Agent Demo</a>
+            <a href="pizza.html">Pizza Agent Demo</a>
+        </div>
+    </nav>
+    <main class="container">
+        <section class="welcome-section">
+            <h2 class="section-title">Explore Our Voice Agent Solutions</h2>
+            <p style="text-align: center; font-size: 1.1em; margin-bottom: 40px;">
+                Experience the power of AI-driven conversational agents tailored for specific industries.
+                These live demo dashboards showcase how our voice agents, powered by ElevenLabs AI, can enhance customer interactions and provide valuable business intelligence.
+            </p>
+            <div class="card-grid">
+                <div class="card">
+                    <h2>Hotel Voice Agent</h2>
+                    <p>Discover how our AI agent streamlines hotel bookings, answers guest inquiries, and improves customer satisfaction.</p>
+                    <a href="hotel.html" class="button">View Hotel Demo</a>
+                </div>
+                <div class="card">
+                    <h2>Pizza Delivery Voice Agent</h2>
+                    <p>See how our AI agent simplifies order placement, handles inquiries, and boosts efficiency for pizza businesses.</p>
+                    <a href="pizza.html" class="button">View Pizza Demo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        // No specific JavaScript interactions required for the index page.
+        // The active class for navigation is handled by comparing window.location.pathname.
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath || (currentPath === '' && link.getAttribute('href') === 'index.html')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Voice Agent Dashboard</title>
+    <style>
+        /*
+        DevOps/UI Team Notes:
+        - This CSS specifically styles the Hotel Voice Agent Dashboard.
+        - It inherits foundational styles from the implied shared CSS (replicated here for self-containment) and adds industry-specific theming.
+        - UI Team: Ensure blues/greys/whites convey trust. Design for data visualization (charts, tables, cards).
+        - DevOps: Note the placeholder for real-time data updates via JavaScript; future integration with ElevenLabs endpoints for live data.
+
+        Functionality Requirements:
+        - Displays Hotel Voice Agent specific KPIs (Booking conversion, Avg. call duration, etc.).
+        - Simulates live activity feed for agent interactions.
+        - Includes an analytics/CRM section with placeholders for charts and tabular data.
+        - Date range filter UI for analytics (functional logic not implemented in prototype).
+        - Top performing conversations log (clickable to mock transcript - simple alert/console log).
+        - Fully responsive design.
+        - Semantic HTML structure.
+        - "Connected to ElevenLabs AI" visual indicator.
+        */
+        :root {
+            /* Hotel Theme Colors */
+            --primary-bg: #F4F8FB; /* Light blue-grey background */
+            --secondary-bg: #FFFFFF;
+            --border-color: #E0E0E0;
+            --text-color: #333333;
+            --accent-color: #2196F3; /* Bright blue for accents */
+            --header-bg: #1A237E; /* Dark Indigo */
+            --header-text: #FFFFFF;
+            --nav-bg: #283593; /* Slightly lighter Indigo for nav */
+            --nav-link-hover: #42A5F5; /* Lighter blue for nav hover */
+            --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Replicated global styles for standalone file (as per prompt interpretation) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--primary-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 15px 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        header .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        header h1 {
+            font-size: 1.8em;
+            margin: 0;
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            padding: 10px 0;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--header-text);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--nav-link-hover);
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2em;
+            color: var(--header-bg);
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            width: auto;
+        }
+
+        /* Dashboard Specific Styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Smaller left column for live, larger for main content */
+            gap: 30px;
+            align-items: start;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .kpi-card h3 {
+            font-size: 1.1em;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .kpi-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .kpi-card .trend {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .live-activity-card, .crm-section {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+        }
+
+        .live-activity-card h2, .crm-section h2 {
+            font-size: 1.6em;
+            color: var(--header-bg);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .live-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .live-item:last-child {
+            border-bottom: none;
+        }
+
+        .live-item .status {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .live-item .time {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .ai-status {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #E8F5E9; /* Light green */
+            color: #2E7D32; /* Dark green */
+            border-radius: 5px;
+            font-weight: bold;
+            border: 1px solid #A5D6A7;
+        }
+
+        .crm-section .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .crm-section .filters select, .crm-section .filters button {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--primary-bg);
+            cursor: pointer;
+        }
+
+        .crm-section .filters button {
+            background-color: var(--accent-color);
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        .crm-section .filters button:hover {
+            background-color: #1976D2; /* Darker blue */
+        }
+
+        .chart-card {
+            min-height: 250px;
+            background-color: #E3F2FD; /* Lighter blue for charts */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64B5F6; /* Placeholder text color */
+            font-weight: bold;
+            font-size: 1.2em;
+            border-radius: 8px;
+            border: 1px dashed #90CAF9;
+            margin-bottom: 20px;
+        }
+
+        .table-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .table-section th, .table-section td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .table-section th {
+            background-color: #E0E0E0;
+            font-weight: bold;
+            cursor: pointer; /* Simulate sortable header */
+        }
+
+        .table-section tr:nth-child(even) {
+            background-color: #F8F8F8;
+        }
+
+        .conversations-log ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .conversations-log li {
+            background-color: #F4F8FB; /* Lighter background for list items */
+            padding: 12px 15px;
+            border: 1px solid #DEE9F0;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .conversations-log li:hover {
+            background-color: #E0F2F7;
+        }
+
+        .conversations-log li span {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-right: 5px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr; /* Stack columns on smaller screens */
+            }
+            header .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            header h1 {
+                text-align: left;
+                margin-top: 10px;
+            }
+            nav .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8em;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            .kpi-card .value {
+                font-size: 2em;
+            }
+            .crm-section .filters {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .crm-section .filters select, .crm-section .filters button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .logo {
+                font-size: 1.5em;
+            }
+            header h1 {
+                font-size: 1.5em;
+            }
+            .live-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+        DevOps/UI Team Notes:
+        - This HTML file represents the Hotel Voice Agent Dashboard.
+        - The `id` attributes are used for JavaScript targeting to simulate live data updates.
+        - UI Team: Ensure consistent use of Hotel theme (blues, greys, whites). Pay attention to data readability within cards, charts, and tables. Charts are placeholders, future integration with charting libraries (e.g., Chart.js, D3.js) will be needed.
+        - DevOps: Identify elements (`id="liveBookingRate"`, etc.) for potential real-time data feeding from ElevenLabs or other AI endpoints. Implement a data pipeline for metrics like booking conversion, call duration, and CRM data.
+
+        Functionality Requirements:
+        - Displays key performance indicators (KPIs) relevant to hotel operations (booking conversion, call duration, satisfaction, etc.).
+        - Simulates a "Live Activity Feed" updating with recent interactions.
+        - Features an "Analytics & CRM Section" with:
+            - Date range filters (UI only, no filtering logic).
+            - Placeholders for "Booking Conversion Rates Over Time" and "Average Call Duration" charts.
+            - A table for "Commonly Asked Questions" with resolution rates, supporting sortable headers.
+            - A "Top Performing Conversations" log, where clicking an item will show a mock summary.
+        - Indicates connection status to ElevenLabs AI.
+        - Fully mobile responsive layout.
+        - Uses semantic HTML for accessibility.
+    -->
+    <header>
+        <div class="container">
+            <div class="logo">Voice Agent Demos</div>
+            <h1>Hotel Voice Agent Live Demo</h1>
+        </div>
+    </header>
+    <nav>
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="hotel.html" class="active">Hotel Agent Demo</a>
+            <a href="pizza.html">Pizza Agent Demo</a>
+        </div>
+    </nav>
+    <main class="container">
+        <div class="ai-status">AI Status: Connected to ElevenLabs AI (Live)</div>
+
+        <section class="kpi-section">
+            <h2 class="section-title">Key Performance Indicators</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h3>Booking Conversion Rate</h3>
+                    <div class="value" id="liveBookingRate">N/A</div>
+                    <div class="trend">Last 24h: <span style="color: green;">+2.1%</span></div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Average Call Duration</h3>
+                    <div class="value" id="liveCallDuration">N/A</div>
+                    <div class="trend">Previous Week: <span style="color: orange;">-5s</span></div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Customer Satisfaction</h3>
+                    <div class="value" id="liveSatisfaction">N/A</div>
+                    <div class="trend">Based on post-call surveys</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Rooms Booked by Agent</h3>
+                    <div class="value" id="liveRoomsBooked">N/A</div>
+                    <div class="trend">Today's Total</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <aside class="sidebar">
+                <section class="live-activity-card">
+                    <h2>Live Activity Feed</h2>
+                    <div class="live-item">
+                        <span class="status">Live Call: John D.</span>
+                        <span class="time">00:45 (Booking Inquiry)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Recent: Jane S.</span>
+                        <span class="time">5 min ago (Amenities Q)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Recent: Mike P.</span>
+                        <span class="time">12 min ago (Check-in time)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Recent: Emily R.</span>
+                        <span class="time">30 min ago (Local Rec.)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Recent: David L.</span>
+                        <span class="time">1 hr ago (Booking Confirmation)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Last Updated: <span id="lastUpdatedLive">N/A</span></span>
+                        <span class="time"></span>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="crm-section">
+                <h2>Analytics & CRM Overview</h2>
+
+                <div class="filters">
+                    <label for="date-range-hotel">Date Range:</label>
+                    <select id="date-range-hotel">
+                        <option value="today">Today</option>
+                        <option value="last7">Last 7 Days</option>
+                        <option value="last30" selected>Last 30 Days</option>
+                        <option value="last90">Last 90 Days</option>
+                    </select>
+                    <button>Apply Filter</button>
+                </div>
+
+                <h3>Booking Conversion Rates Over Time</h3>
+                <div class="chart-card">
+                    <span>Booking Conversion Rate Chart Placeholder</span>
+                </div>
+
+                <h3>Average Call Duration Trend</h3>
+                <div class="chart-card">
+                    <span>Average Call Duration Chart Placeholder</span>
+                </div>
+
+                <div class="table-section">
+                    <h3>Commonly Asked Questions</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-sort="question">Question</th>
+                                <th data-sort="frequency">Frequency</th>
+                                <th data-sort="resolution">Resolution Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Check-in/Check-out Times</td><td>1520</td><td>98%</td></tr>
+                            <tr><td>Hotel Amenities (Pool, Gym, WiFi)</td><td>1100</td><td>95%</td></tr>
+                            <tr><td>Pet Policy</td><td>780</td><td>92%</td></tr>
+                            <tr><td>Local Recommendations (Restaurants, Attractions)</td><td>650</td><td>90%</td></tr>
+                            <tr><td>Parking Availability & Cost</td><td>510</td><td>96%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="conversations-log">
+                    <h3>Top Performing Voice Agent Conversations</h3>
+                    <ul>
+                        <li data-conversation-id="H001"><span>Upsell Success:</span> Guest booked Premium Suite after agent recommendation.</li>
+                        <li data-conversation-id="H002"><span>Problem Resolution:</span> Resolved misplaced booking confirmation quickly.</li>
+                        <li data-conversation-id="H003"><span>Complex Inquiry:</span> Detailed explanation of conference room facilities.</li>
+                        <li data-conversation-id="H004"><span>Positive Feedback:</span> Agent received high praise for helpfulness on local transport.</li>
+                        <li data-conversation-id="H005"><span>Efficient Booking:</span> Seamless 2-minute booking process for 3-night stay.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        /*
+        DevOps/UI Team Notes:
+        - This JavaScript handles minimal dynamic updates for the Hotel Dashboard prototype.
+        - Simulates live data for KPIs and "Last Updated" timestamp.
+        - Provides a basic interaction for "Top Performing Conversations" (alerting mock transcript).
+        - Sorting for tables is indicated by `cursor: pointer` on headers; full sorting logic is outside prototype scope.
+
+        Functionality Requirements:
+        - Simulates changing KPI values (`liveBookingRate`, `liveCallDuration`, `liveSatisfaction`, `liveRoomsBooked`).
+        - Updates a "Last Updated" timestamp in the Live Activity Feed.
+        - When a conversation log item is clicked, an alert pops up simulating a transcript view.
+        */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set active class for navigation
+            const currentPath = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Simulate Live Data for KPIs
+            const liveBookingRate = document.getElementById('liveBookingRate');
+            const liveCallDuration = document.getElementById('liveCallDuration');
+            const liveSatisfaction = document.getElementById('liveSatisfaction');
+            const liveRoomsBooked = document.getElementById('liveRoomsBooked');
+            const lastUpdatedLive = document.getElementById('lastUpdatedLive');
+
+            function updateKPIs() {
+                let bookingRate = (Math.random() * (0.05 - 0.02) + 0.02) * 100; // 2-5%
+                let callDuration = Math.floor(Math.random() * (240 - 120 + 1)) + 120; // 120-240 seconds
+                let satisfaction = (Math.random() * (4.8 - 4.2) + 4.2).toFixed(1); // 4.2-4.8
+                let roomsBooked = Math.floor(Math.random() * (15 - 5 + 1)) + 5; // 5-15 rooms
+
+                liveBookingRate.textContent = `${bookingRate.toFixed(1)}%`;
+                liveCallDuration.textContent = `${Math.floor(callDuration / 60)}m ${callDuration % 60}s`;
+                liveSatisfaction.textContent = `${satisfaction}/5`;
+                liveRoomsBooked.textContent = roomsBooked;
+
+                const now = new Date();
+                lastUpdatedLive.textContent = now.toLocaleTimeString();
+            }
+
+            // Initial update
+            updateKPIs();
+            // Update every 5 seconds
+            setInterval(updateKPIs, 5000);
+
+            // Mock interaction for Top Performing Conversations
+            const conversationLogs = document.querySelectorAll('.conversations-log li');
+            conversationLogs.forEach(logItem => {
+                logItem.addEventListener('click', () => {
+                    const conversationId = logItem.getAttribute('data-conversation-id');
+                    const conversationText = logItem.textContent.trim();
+                    alert(`--- Mock Transcript Summary for ${conversationId} ---\n\n${conversationText}\n\n[Full detailed transcript and sentiment analysis would appear here in a production environment.]`);
+                    console.log(`Clicked on conversation: ${conversationText}`);
+                });
+            });
+
+            // Simulate sortable table headers (no actual sorting logic)
+            const tableHeaders = document.querySelectorAll('.table-section th');
+            tableHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    alert(`Sorting by "${header.textContent.trim()}" (feature not implemented in prototype)`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Delivery Voice Agent Dashboard</title>
+    <style>
+        /*
+        DevOps/UI Team Notes:
+        - This CSS specifically styles the Pizza Delivery Voice Agent Dashboard.
+        - It inherits foundational styles from the implied shared CSS (replicated here for self-containment) and adds industry-specific theming.
+        - UI Team: Ensure reds/oranges/yellows convey energy. Design for data visualization (charts, tables, cards).
+        - DevOps: Note the placeholder for real-time data updates via JavaScript; future integration with ElevenLabs endpoints for live data.
+
+        Functionality Requirements:
+        - Displays Pizza Voice Agent specific KPIs (Order success rate, Avg. order value, etc.).
+        - Simulates live activity feed for agent interactions.
+        - Includes an analytics/CRM section with placeholders for charts and tabular data.
+        - Date range filter UI for analytics (functional logic not implemented in prototype).
+        - Top performing conversations log (clickable to mock transcript - simple alert/console log).
+        - Fully responsive design.
+        - Semantic HTML structure.
+        - "Connected to ElevenLabs AI" visual indicator.
+        */
+        :root {
+            /* Pizza Theme Colors */
+            --primary-bg: #FFFBF8; /* Off-white / light cream background */
+            --secondary-bg: #FFFFFF;
+            --border-color: #F0E6D8; /* Soft light brown */
+            --text-color: #333333;
+            --accent-color: #E53935; /* Strong red for accents */
+            --header-bg: #C62828; /* Darker red */
+            --header-text: #FFFFFF;
+            --nav-bg: #D32F2F; /* Slightly lighter red for nav */
+            --nav-link-hover: #FF7043; /* Bright orange for nav hover */
+            --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Replicated global styles for standalone file (as per prompt interpretation) */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--primary-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--header-bg);
+            color: var(--header-text);
+            padding: 15px 0;
+            box-shadow: var(--card-shadow);
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        header .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        header h1 {
+            font-size: 1.8em;
+            margin: 0;
+            flex-grow: 1;
+            text-align: right;
+        }
+
+        nav {
+            background-color: var(--nav-bg);
+            padding: 10px 0;
+            box-shadow: var(--card-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--header-text);
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--nav-link-hover);
+        }
+
+        main {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2em;
+            color: var(--header-bg);
+            margin-bottom: 40px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+            width: auto;
+        }
+
+        /* Dashboard Specific Styles (similar structure to Hotel, but different colors) */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* Smaller left column for live, larger for main content */
+            gap: 30px;
+            align-items: start;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .kpi-card h3 {
+            font-size: 1.1em;
+            color: var(--text-color);
+            margin-bottom: 5px;
+        }
+
+        .kpi-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .kpi-card .trend {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .live-activity-card, .crm-section {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            padding: 25px;
+        }
+
+        .live-activity-card h2, .crm-section h2 {
+            font-size: 1.6em;
+            color: var(--header-bg);
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .live-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .live-item:last-child {
+            border-bottom: none;
+        }
+
+        .live-item .status {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .live-item .time {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .ai-status {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #FFE0B2; /* Light orange */
+            color: #E65100; /* Dark orange */
+            border-radius: 5px;
+            font-weight: bold;
+            border: 1px solid #FFCC80;
+        }
+
+        .crm-section .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .crm-section .filters select, .crm-section .filters button {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--primary-bg);
+            cursor: pointer;
+        }
+
+        .crm-section .filters button {
+            background-color: var(--accent-color);
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        .crm-section .filters button:hover {
+            background-color: #D32F2F; /* Darker red */
+        }
+
+        .chart-card {
+            min-height: 250px;
+            background-color: #FFEBEE; /* Lighter red for charts */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #EF9A9A; /* Placeholder text color */
+            font-weight: bold;
+            font-size: 1.2em;
+            border-radius: 8px;
+            border: 1px dashed #EF5350;
+            margin-bottom: 20px;
+        }
+
+        .table-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .table-section th, .table-section td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .table-section th {
+            background-color: #FFCCBC; /* Light orange-red for table headers */
+            font-weight: bold;
+            cursor: pointer; /* Simulate sortable header */
+        }
+
+        .table-section tr:nth-child(even) {
+            background-color: #FFF3E0; /* Even row background */
+        }
+
+        .conversations-log ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .conversations-log li {
+            background-color: #FFF3E0; /* Lighter background for list items */
+            padding: 12px 15px;
+            border: 1px solid #FFCCBC;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .conversations-log li:hover {
+            background-color: #FFE0B2;
+        }
+
+        .conversations-log li span {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-right: 5px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr; /* Stack columns on smaller screens */
+            }
+            header .container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            header h1 {
+                text-align: left;
+                margin-top: 10px;
+            }
+            nav .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.8em;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            .kpi-card .value {
+                font-size: 2em;
+            }
+            .crm-section .filters {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .crm-section .filters select, .crm-section .filters button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header .logo {
+                font-size: 1.5em;
+            }
+            header h1 {
+                font-size: 1.5em;
+            }
+            .live-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+        DevOps/UI Team Notes:
+        - This HTML file represents the Pizza Delivery Voice Agent Dashboard.
+        - The `id` attributes are used for JavaScript targeting to simulate live data updates.
+        - UI Team: Ensure consistent use of Pizza theme (reds, oranges, yellows). Design for data readability within cards, charts, and tables. Charts are placeholders, future integration with charting libraries (e.g., Chart.js, D3.js) will be needed.
+        - DevOps: Identify elements (`id="liveOrderSuccess"`, etc.) for potential real-time data feeding from ElevenLabs or other AI endpoints. Implement a data pipeline for metrics like order success rate, average order value, and CRM data specific to food delivery.
+
+        Functionality Requirements:
+        - Displays key performance indicators (KPIs) relevant to pizza delivery operations (order success rate, average order value, peak times, etc.).
+        - Simulates a "Live Activity Feed" updating with recent order interactions.
+        - Features an "Analytics & CRM Section" with:
+            - Date range filters (UI only, no filtering logic).
+            - Placeholders for "Order Placement Success Rate", "Peak Ordering Times Heatmap", and "Most Popular Menu Items" charts.
+            - A table for "Common Customer Inquiries" with frequencies, supporting sortable headers.
+            - A "Top Performing Conversations" log, where clicking an item will show a mock summary.
+        - Indicates connection status to ElevenLabs AI.
+        - Fully mobile responsive layout.
+        - Uses semantic HTML for accessibility.
+    -->
+    <header>
+        <div class="container">
+            <div class="logo">Voice Agent Demos</div>
+            <h1>Pizza Delivery Voice Agent Live Demo</h1>
+        </div>
+    </header>
+    <nav>
+        <div class="container">
+            <a href="index.html">Home</a>
+            <a href="hotel.html">Hotel Agent Demo</a>
+            <a href="pizza.html" class="active">Pizza Agent Demo</a>
+        </div>
+    </nav>
+    <main class="container">
+        <div class="ai-status">AI Status: Connected to ElevenLabs AI (Live)</div>
+
+        <section class="kpi-section">
+            <h2 class="section-title">Key Performance Indicators</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h3>Order Placement Success Rate</h3>
+                    <div class="value" id="liveOrderSuccess">N/A</div>
+                    <div class="trend">Last 24h: <span style="color: green;">+1.2%</span></div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Average Order Value</h3>
+                    <div class="value" id="liveAvgOrderValue">N/A</div>
+                    <div class="trend">Previous Week: <span style="color: green;">+$1.50</span></div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Orders Handled</h3>
+                    <div class="value" id="liveOrdersHandled">N/A</div>
+                    <div class="trend">Today's Total</div>
+                </div>
+                <div class="kpi-card">
+                    <h3>Revenue Generated</h3>
+                    <div class="value" id="liveRevenue">N/A</div>
+                    <div class="trend">Today's Total</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <aside class="sidebar">
+                <section class="live-activity-card">
+                    <h2>Live Activity Feed</h2>
+                    <div class="live-item">
+                        <span class="status">Live Order: Customer 101</span>
+                        <span class="time">01:15 (Large Pizza + Drinks)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Recent: Customer 100</span>
+                        <span class="time">3 min ago (Delivery Status Q)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Recent: Customer 99</span>
+                        <span class="time">8 min ago (Custom Toppings)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Recent: Customer 98</span>
+                        <span class="time">15 min ago (Menu Price Q)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Recent: Customer 97</span>
+                        <span class="time">45 min ago (Refund Inquiry)</span>
+                    </div>
+                    <div class="live-item">
+                        <span class="status">Last Updated: <span id="lastUpdatedLivePizza">N/A</span></span>
+                        <span class="time"></span>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="crm-section">
+                <h2>Analytics & CRM Overview</h2>
+
+                <div class="filters">
+                    <label for="date-range-pizza">Date Range:</label>
+                    <select id="date-range-pizza">
+                        <option value="today">Today</option>
+                        <option value="last7">Last 7 Days</option>
+                        <option value="last30" selected>Last 30 Days</option>
+                        <option value="last90">Last 90 Days</option>
+                    </select>
+                    <button>Apply Filter</button>
+                </div>
+
+                <h3>Order Placement Success Rate Trend</h3>
+                <div class="chart-card">
+                    <span>Order Placement Success Rate Chart Placeholder</span>
+                </div>
+
+                <h3>Peak Ordering Times Heatmap</h3>
+                <div class="chart-card">
+                    <span>Peak Ordering Times Heatmap Placeholder (e.g., hourly/daily view)</span>
+                </div>
+
+                <h3>Most Popular Menu Items</h3>
+                <div class="chart-card">
+                    <span>Most Popular Menu Items Chart Placeholder (e.g., bar chart)</span>
+                </div>
+
+                <div class="table-section">
+                    <h3>Common Customer Inquiries</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-sort="inquiry">Inquiry Type</th>
+                                <th data-sort="frequency">Frequency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Delivery Status Check</td><td>2500</td></tr>
+                            <tr><td>Menu Item Questions / Prices</td><td>1800</td></tr>
+                            <tr><td>Special Request / Customization</td><td>1200</td></tr>
+                            <tr><td>Payment Issues</td><td>750</td></tr>
+                            <tr><td>Order Modifications / Cancellations</td><td>600</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="conversations-log">
+                    <h3>Top Performing Voice Agent Conversations</h3>
+                    <ul>
+                        <li data-conversation-id="P001"><span>Successful Upsell:</span> Added wings and a soda to a pizza order.</li>
+                        <li data-conversation-id="P002"><span>Complex Customization:</span> Handled a multi-item order with specific topping requests.</li>
+                        <li data-conversation-id="P003"><span>Delivery Issue Resolution:</span> Assisted customer with incorrect address.</li>
+                        <li data-conversation-id="P004"><span>High Value Order:</span> Processed a corporate lunch order with multiple pizzas.</li>
+                        <li data-conversation-id="P005"><span>Positive Feedback:</span> Customer praised agent for quick and accurate order.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script>
+        /*
+        DevOps/UI Team Notes:
+        - This JavaScript handles minimal dynamic updates for the Pizza Dashboard prototype.
+        - Simulates live data for KPIs and "Last Updated" timestamp.
+        - Provides a basic interaction for "Top Performing Conversations" (alerting mock transcript).
+        - Sorting for tables is indicated by `cursor: pointer` on headers; full sorting logic is outside prototype scope.
+
+        Functionality Requirements:
+        - Simulates changing KPI values (`liveOrderSuccess`, `liveAvgOrderValue`, `liveOrdersHandled`, `liveRevenue`).
+        - Updates a "Last Updated" timestamp in the Live Activity Feed.
+        - When a conversation log item is clicked, an alert pops up simulating a transcript view.
+        */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set active class for navigation
+            const currentPath = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            // Simulate Live Data for KPIs
+            const liveOrderSuccess = document.getElementById('liveOrderSuccess');
+            const liveAvgOrderValue = document.getElementById('liveAvgOrderValue');
+            const liveOrdersHandled = document.getElementById('liveOrdersHandled');
+            const liveRevenue = document.getElementById('liveRevenue');
+            const lastUpdatedLivePizza = document.getElementById('lastUpdatedLivePizza');
+
+            function updateKPIs() {
+                let orderSuccess = (Math.random() * (0.99 - 0.95) + 0.95) * 100; // 95-99%
+                let avgOrderValue = (Math.random() * (35 - 25) + 25).toFixed(2); // $25-35
+                let ordersHandled = Math.floor(Math.random() * (50 - 20 + 1)) + 20; // 20-50 orders
+                let revenue = (ordersHandled * avgOrderValue).toFixed(2); // Calculated revenue
+
+                liveOrderSuccess.textContent = `${orderSuccess.toFixed(1)}%`;
+                liveAvgOrderValue.textContent = `$${avgOrderValue}`;
+                liveOrdersHandled.textContent = ordersHandled;
+                liveRevenue.textContent = `$${revenue}`;
+
+                const now = new Date();
+                lastUpdatedLivePizza.textContent = now.toLocaleTimeString();
+            }
+
+            // Initial update
+            updateKPIs();
+            // Update every 5 seconds
+            setInterval(updateKPIs, 5000);
+
+            // Mock interaction for Top Performing Conversations
+            const conversationLogs = document.querySelectorAll('.conversations-log li');
+            conversationLogs.forEach(logItem => {
+                logItem.addEventListener('click', () => {
+                    const conversationId = logItem.getAttribute('data-conversation-id');
+                    const conversationText = logItem.textContent.trim();
+                    alert(`--- Mock Transcript Summary for ${conversationId} ---\n\n${conversationText}\n\n[Full detailed transcript and order details would appear here in a production environment.]`);
+                    console.log(`Clicked on conversation: ${conversationText}`);
+                });
+            });
+
+            // Simulate sortable table headers (no actual sorting logic)
+            const tableHeaders = document.querySelectorAll('.table-section th');
+            tableHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    alert(`Sorting by "${header.textContent.trim()}" (feature not implemented in prototype)`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+```
